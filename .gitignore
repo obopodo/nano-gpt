@@ -12,3 +12,7 @@ wheels/
 # Model checkpoints
 checkpoints/
 *.pt
+
+# Other
+*.zip
+.DS_Store

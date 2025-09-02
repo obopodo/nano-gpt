@@ -28,8 +28,8 @@ def decode_tokens(tokens: list[int], index_to_char: dict[int, str]) -> str:
     return "".join(decoded_text)
 
 
-def get_batch(data, block_size, batch_size) -> tuple[torch.Tensor, torch.Tensor]:
-    start_idx = torch.randint(0, len(data) - block_size, (batch_size,))  # generate BATCH_SIZE random numbers
-    x = torch.stack([data[i : i + block_size] for i in start_idx])
-    y = torch.stack([data[i + 1 : i + block_size + 1] for i in start_idx])
+def get_batch(data, context_size, batch_size) -> tuple[torch.Tensor, torch.Tensor]:
+    start_idx = torch.randint(0, len(data) - context_size, (batch_size,))  # generate BATCH_SIZE random numbers
+    x = torch.stack([data[i : i + context_size] for i in start_idx])
+    y = torch.stack([data[i + 1 : i + context_size + 1] for i in start_idx])
     return x, y
